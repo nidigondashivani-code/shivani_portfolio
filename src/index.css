@@ -1,0 +1,227 @@
+/* =========================================
+   GLOBAL CSS VARIABLES & DESIGN TOKENS
+   ========================================= */
+:root {
+  --hue: 252;
+  --sat: 70%;
+
+  --primary: hsl(var(--hue), var(--sat), 72%);
+  --primary-alt: hsl(var(--hue), var(--sat), 60%);
+  --primary-glow: hsla(var(--hue), var(--sat), 72%, 0.35);
+  --primary-light: hsl(var(--hue), var(--sat), 85%);
+
+  --bg: hsl(230, 25%, 7%);
+  --bg-alt: hsl(230, 22%, 10%);
+  --surface: hsla(var(--hue), 30%, 16%, 0.7);
+  --surface-hover: hsla(var(--hue), 30%, 22%, 0.85);
+  --glass: hsla(var(--hue), 30%, 20%, 0.5);
+  --glass-border: hsla(var(--hue), 30%, 70%, 0.12);
+
+  --text: hsl(var(--hue), 10%, 78%);
+  --text-light: hsl(var(--hue), 8%, 55%);
+  --heading: hsl(var(--hue), 15%, 96%);
+
+  --font: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --nav-h: 70px;
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme */
+.light {
+  --bg: hsl(var(--hue), 30%, 95%);
+  --bg-alt: hsl(var(--hue), 20%, 90%);
+  --surface: hsla(0, 0%, 100%, 0.85);
+  --surface-hover: hsl(0, 0%, 100%);
+  --glass: hsla(0, 0%, 100%, 0.7);
+  --glass-border: hsla(var(--hue), 20%, 50%, 0.2);
+  --text: hsl(var(--hue), 10%, 35%);
+  --text-light: hsl(var(--hue), 8%, 55%);
+  --heading: hsl(var(--hue), 20%, 12%);
+  --primary: hsl(var(--hue), var(--sat), 55%);
+  --primary-alt: hsl(var(--hue), var(--sat), 48%);
+  --primary-glow: hsla(var(--hue), var(--sat), 55%, 0.25);
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Aurora background effect */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, hsla(var(--hue), 70%, 50%, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, hsla(280, 70%, 50%, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, hsla(200, 70%, 50%, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: var(--font); border: none; outline: none; }
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 7rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-glow);
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid hsla(var(--hue), 70%, 60%, 0.25);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-family: var(--font-serif);
+  color: var(--heading);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.section-line {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-alt), transparent);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn:hover::before { opacity: 1; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-alt));
+  color: #fff;
+  box-shadow: 0 4px 20px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px var(--primary-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+/* =========================================
+   GLASS CARD
+   ========================================= */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--primary-alt);
+  border-radius: 3px;
+}
+
+/* =========================================
+   SELECTION
+   ========================================= */
+::selection {
+  background: var(--primary-glow);
+  color: var(--heading);
+}
+
+/* =========================================
+   RESPONSIVE HELPERS
+   ========================================= */
+@media (max-width: 768px) {
+  .section { padding: 5rem 0; }
+  .section-title { font-size: 1.8rem; }
+}
