@@ -1,32 +1,32 @@
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
-import { FiAward, FiStar, FiZap } from 'react-icons/fi';
+import { FiAward, FiStar, FiCheckCircle } from 'react-icons/fi';
 import styles from './Certifications.module.css';
 
 const certs = [
   {
     icon: <FiAward />,
-    title: 'Java Full Stack',
-    issuer: 'Melamtech',
+    title: 'Java Full Stack Development',
+    issuer: 'Melmatech / Industry Certification',
     year: '2026',
     color: '#f89820',
-    badge: 'Professional',
-  },
-  {
-    icon: <FiStar />,
-    title: 'Web Development Bootcamp',
-    issuer: 'freeCodeCamp',
-    year: '2024',
-    color: '#0a0a23',
     badge: 'Certified',
   },
   {
-    icon: <FiZap />,
-    title: 'React JS Advanced',
-    issuer: 'HackerRank',
-    year: '2024',
-    color: '#2ec866',
-    badge: 'Advanced',
+    icon: <FiStar />,
+    title: 'Responsive Web Development Design',
+    issuer: 'Certified Developer',
+    year: '2025',
+    color: '#61dafb',
+    badge: 'Certified',
+  },
+  {
+    icon: <FiCheckCircle />,
+    title: 'Python Full Stack Development',
+    issuer: 'Proficient / In Progress',
+    year: '2026',
+    color: '#00e676',
+    badge: 'Proficient',
   },
 ];
 

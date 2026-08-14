@@ -71,6 +71,13 @@ export default function Contact() {
                   <span className={styles.linkValue}>nidigondashivani@gmail.com</span>
                 </div>
               </a>
+              <a href="tel:+917815863866" className={`glass-card ${styles.linkCard}`}>
+                <span className={styles.linkIcon}><FiSend /></span>
+                <div>
+                  <span className={styles.linkLabel}>Phone</span>
+                  <span className={styles.linkValue}>+91-7815863866</span>
+                </div>
+              </a>
               <a
                 href="https://www.linkedin.com/in/shivani-nidigonda"
                 target="_blank"
@@ -84,7 +91,7 @@ export default function Contact() {
                 </div>
               </a>
               <a
-                href="https://github.com/shivaninidigonda-code"
+                href="https://github.com/nidigondashivani-code"
                 target="_blank"
                 rel="noreferrer"
                 className={`glass-card ${styles.linkCard}`}
@@ -92,7 +99,7 @@ export default function Contact() {
                 <span className={styles.linkIcon}><FiGithub /></span>
                 <div>
                   <span className={styles.linkLabel}>GitHub</span>
-                  <span className={styles.linkValue}>shivaninidigonda-code</span>
+                  <span className={styles.linkValue}>nidigondashivani-code</span>
                 </div>
               </a>
             </div>

@@ -25,9 +25,14 @@
   --font-serif: 'Playfair Display', serif;
 
   --nav-h: 70px;
-  --radius: 1rem;
-  --radius-sm: 0.5rem;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 1.25rem;
+  --radius-sm: 0.6rem;
+  --bento-radius: 1.5rem;
+  --bento-gap: 1.25rem;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --bento-bg: hsla(230, 24%, 12%, 0.65);
+  --bento-border: hsla(var(--hue), 30%, 80%, 0.14);
+  --bento-glow: hsla(var(--hue), 80%, 65%, 0.15);
 }
 
 /* Light Theme */
@@ -38,6 +43,9 @@
   --surface-hover: hsl(0, 0%, 100%);
   --glass: hsla(0, 0%, 100%, 0.7);
   --glass-border: hsla(var(--hue), 20%, 50%, 0.2);
+  --bento-bg: hsla(0, 0%, 100%, 0.75);
+  --bento-border: hsla(var(--hue), 30%, 40%, 0.15);
+  --bento-glow: hsla(var(--hue), 70%, 50%, 0.12);
   --text: hsl(var(--hue), 10%, 35%);
   --text-light: hsl(var(--hue), 8%, 55%);
   --heading: hsl(var(--hue), 20%, 12%);

@@ -1,24 +1,24 @@
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
-import { FiMail, FiMapPin, FiCode, FiLayers } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiCode, FiBriefcase, FiDownload, FiCheckCircle } from 'react-icons/fi';
 import styles from './About.module.css';
 
 const stats = [
-  { value: '5+', label: 'Projects Built' },
-  { value: '3+', label: 'Certifications' },
-  { value: '2+', label: 'Years Learning' },
-  { value: '10+', label: 'Technologies' },
+  { value: '8.5', label: 'B.Tech CGPA' },
+  { value: '5+', label: 'Full-Stack Projects' },
+  { value: '3', label: 'Certifications' },
+  { value: '60%', label: 'SQL Reduction via JPA' },
 ];
 
 const details = [
   { icon: <FiMail />, text: 'nidigondashivani@gmail.com' },
-  { icon: <FiMapPin />, text: 'India' },
-  { icon: <FiCode />, text: 'Java Full Stack' },
-  { icon: <FiLayers />, text: 'Spring Boot & React' },
+  { icon: <FiMapPin />, text: 'Telangana, India' },
+  { icon: <FiBriefcase />, text: 'Java Backend Intern @ Melmatech' },
+  { icon: <FiCode />, text: 'Java, Python & React' },
 ];
 
 export default function About() {
-  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
+  const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
   const container = {
     hidden: {},
@@ -39,12 +39,12 @@ export default function About() {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">Who I Am</span>
-          <h2 className="section-title">About Me</h2>
+          <h2 className="section-title">About & Experience</h2>
           <div className="section-line" />
         </motion.div>
 
         <div className={styles.aboutGrid}>
-          {/* Left — Text */}
+          {/* Left — Professional Summary */}
           <motion.div
             className={styles.textSide}
             variants={container}
@@ -52,20 +52,32 @@ export default function About() {
             animate={inView ? 'show' : 'hidden'}
           >
             <motion.h3 variants={item} className={styles.subheading}>
-              Developing Solutions with Passion
+              Full Stack & Software Developer (B.Tech 2026)
             </motion.h3>
+
             <motion.p variants={item} className={styles.bio}>
-              I am a dedicated software developer with a strong foundation in{' '}
-              <strong>Object-Oriented Programming</strong> and Web Development. My journey
-              involves mastering complex backend architectures with{' '}
-              <strong>Java Spring Boot</strong> while crafting intuitive user experiences
-              with <strong>HTML, CSS, and React</strong>.
+              Computer Science undergraduate (B.Tech, 2026) at <strong>Christu Jyothi Institute of Technology and Science</strong> (CGPA: 8.5/10) with hands-on full-stack development experience across <strong>Java (Spring Boot, Hibernate)</strong>, <strong>Python (Django, FastAPI)</strong>, and <strong>React.js</strong>.
             </motion.p>
+
             <motion.p variants={item} className={styles.bio}>
-              I love solving problems and constantly learning new technologies to stay ahead
-              in the ever-evolving tech landscape. Currently pursuing my B.Tech in Computer
-              Science from <strong>Christu Jyothi Institute of Technology and Science</strong>.
+              Skilled in designing, testing, and deploying RESTful APIs and full-stack web applications with cloud-native and relational databases (Oracle, MySQL, Supabase/PostgreSQL, Redis). Eager to contribute as a Software Developer in a collaborative, fast-paced team.
             </motion.p>
+
+            {/* Internship Highlight Card */}
+            <motion.div variants={item} className={`glass-card ${styles.internshipCard}`}>
+              <div className={styles.internshipHeader}>
+                <span className={styles.internshipIcon}><FiBriefcase /></span>
+                <div>
+                  <h4 className={styles.internshipTitle}>Java Full Stack Developer Intern (Backend Role)</h4>
+                  <span className={styles.internshipCompany}>Melmatech | 2026</span>
+                </div>
+              </div>
+              <ul className={styles.internshipList}>
+                <li><FiCheckCircle className={styles.check} /> Designed and developed Java backend modules using Spring Boot and REST APIs.</li>
+                <li><FiCheckCircle className={styles.check} /> Exposed RESTful endpoints for React.js frontend team integration.</li>
+                <li><FiCheckCircle className={styles.check} /> Participated in Agile code reviews & Postman unit/integration testing.</li>
+              </ul>
+            </motion.div>
 
             <motion.div variants={item} className={styles.details}>
               {details.map(({ icon, text }) => (
@@ -75,9 +87,21 @@ export default function About() {
                 </div>
               ))}
             </motion.div>
+
+            <motion.div variants={item} style={{ marginTop: '1.5rem' }}>
+              <a
+                href="/assets/Shivani_Nidigonda_Resume.pdf"
+                download
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <FiDownload /> Download Resume (PDF)
+              </a>
+            </motion.div>
           </motion.div>
 
-          {/* Right — Stats */}
+          {/* Right — Stats & Highlights */}
           <motion.div
             className={styles.statsSide}
             variants={container}

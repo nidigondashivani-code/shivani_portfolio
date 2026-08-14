@@ -2,57 +2,76 @@ import { useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
 import {
-  FaJava, FaReact, FaHtml5, FaCss3Alt, FaJs, FaNodeJs,
-  FaDatabase, FaGitAlt, FaLeaf, FaServer, FaDocker
+  FaJava, FaReact, FaHtml5, FaCss3Alt, FaJs,
+  FaDatabase, FaGitAlt, FaServer, FaDocker, FaPython
 } from 'react-icons/fa';
-import { SiSpringboot, SiMysql, SiPostman, SiHibernate } from 'react-icons/si';
-import { FiLayers, FiCode, FiCpu, FiAlertCircle, FiPackage } from 'react-icons/fi';
+import { SiSpringboot, SiMysql, SiPostman, SiHibernate, SiDjango, SiFastapi, SiPostgresql, SiRedis } from 'react-icons/si';
+import { FiLayers, FiCode, FiCpu, FiAlertCircle, FiPackage, FiMic, FiMail, FiTerminal } from 'react-icons/fi';
 import styles from './Skills.module.css';
 
 const skillGroups = [
   {
-    category: 'Java Core',
-    color: '#f89820',
-    items: [
-      { icon: <FaJava />, name: 'Java' },
-      { icon: <FiCpu />, name: 'OOP Concepts' },
-      { icon: <FiLayers />, name: 'Collections' },
-      { icon: <FiAlertCircle />, name: 'Exception Handling' },
-      { icon: <FiCode />, name: 'Multithreading' },
-      { icon: <FiCode />, name: 'Streams & Lambda' },
-    ],
-  },
-  {
-    category: 'Java Backend',
+    category: 'Backend Frameworks',
     color: '#6db33f',
     items: [
       { icon: <SiSpringboot />, name: 'Spring Boot' },
+      { icon: <SiDjango />, name: 'Django' },
+      { icon: <SiFastapi />, name: 'FastAPI' },
+      { icon: <SiHibernate />, name: 'Hibernate / JPA' },
       { icon: <FaServer />, name: 'Servlets & JSP' },
-      { icon: <SiHibernate />, name: 'Hibernate/JPA' },
-      { icon: <FaDatabase />, name: 'RESTful APIs' },
-      { icon: <FiPackage />, name: 'Maven' },
-      { icon: <FaDocker />, name: 'Microservices' },
+      { icon: <FiCode />, name: 'REST APIs' },
     ],
   },
   {
-    category: 'Web Frontend',
+    category: 'Languages & Core',
+    color: '#f89820',
+    items: [
+      { icon: <FaJava />, name: 'Java' },
+      { icon: <FaPython />, name: 'Python' },
+      { icon: <FaJs />, name: 'JavaScript' },
+      { icon: <FaDatabase />, name: 'SQL' },
+      { icon: <FiCpu />, name: 'OOP & MVC' },
+      { icon: <FiLayers />, name: 'Collections' },
+    ],
+  },
+  {
+    category: 'Databases & Cloud',
+    color: '#336791',
+    items: [
+      { icon: <FaDatabase />, name: 'Oracle DB' },
+      { icon: <SiPostgresql />, name: 'PostgreSQL (Supabase)' },
+      { icon: <SiMysql />, name: 'MySQL' },
+      { icon: <SiRedis />, name: 'Redis' },
+    ],
+  },
+  {
+    category: 'Frontend & UI',
     color: '#61dafb',
     items: [
+      { icon: <FaReact />, name: 'React.js' },
       { icon: <FaHtml5 />, name: 'HTML5' },
       { icon: <FaCss3Alt />, name: 'CSS3' },
-      { icon: <FaJs />, name: 'JavaScript' },
-      { icon: <FaReact />, name: 'React.js' },
-      { icon: <FaNodeJs />, name: 'Node.js' },
+      { icon: <FaJs />, name: 'JavaScript ES6+' },
     ],
   },
   {
-    category: 'Databases & Tools',
+    category: 'Tools & Platforms',
     color: '#f05032',
     items: [
-      { icon: <SiMysql />, name: 'MySQL' },
       { icon: <FaGitAlt />, name: 'Git & GitHub' },
       { icon: <SiPostman />, name: 'Postman' },
-      { icon: <FaDatabase />, name: 'JDBC' },
+      { icon: <FiTerminal />, name: 'VS Code & Eclipse' },
+      { icon: <FaServer />, name: 'Apache Tomcat' },
+    ],
+  },
+  {
+    category: 'Python Libraries & AI',
+    color: '#ffb74d',
+    items: [
+      { icon: <FaPython />, name: 'Pandas & NumPy' },
+      { icon: <FiMic />, name: 'Google Assistant API' },
+      { icon: <FiMail />, name: 'AI Thread Summarizer' },
+      { icon: <FiCpu />, name: 'Rule-Based AI' },
     ],
   },
 ];
@@ -65,7 +84,7 @@ function SkillCard({ group, inView, idx }) {
       className={`glass-card ${styles.card}`}
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: idx * 0.1 }}
+      transition={{ duration: 0.6, delay: idx * 0.08 }}
       style={{ '--card-color': group.color }}
     >
       <div className={styles.cardHeader}>
@@ -80,7 +99,7 @@ function SkillCard({ group, inView, idx }) {
             className={styles.skillPill}
             onMouseEnter={() => setHovered(skill.name)}
             onMouseLeave={() => setHovered(null)}
-            whileHover={{ scale: 1.08, y: -4 }}
+            whileHover={{ scale: 1.06, y: -3 }}
             whileTap={{ scale: 0.96 }}
           >
             <span
@@ -109,8 +128,8 @@ export default function Skills() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-tag">What I Know</span>
-          <h2 className="section-title">Technical Skills</h2>
+          <span className="section-tag">Technical Competencies</span>
+          <h2 className="section-title">Skills & Technologies</h2>
           <div className="section-line" />
         </motion.div>
 

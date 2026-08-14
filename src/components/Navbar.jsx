@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
+import { FiSun, FiMoon, FiMenu, FiX, FiDownload } from 'react-icons/fi';
 import { Link } from 'react-scroll';
 import styles from './Navbar.module.css';
 
@@ -34,7 +34,14 @@ export default function Navbar({ theme, toggleTheme }) {
       <nav className={`${styles.nav} container`}>
         {/* Logo */}
         <Link to="home" smooth duration={500} className={styles.logo}>
-          <span className={styles.logoAccent}>S</span>HIVANI
+          <span className={styles.logoMark}>
+            <span className={styles.logoBracket}>&lt;</span>
+            <span className={styles.logoInitial}>S</span>
+            <span className={styles.logoBracket}>/&gt;</span>
+          </span>
+          <span className={styles.logoName}>
+            SHIVANI<span className={styles.logoTag}>.DEV</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}
@@ -76,9 +83,15 @@ export default function Navbar({ theme, toggleTheme }) {
             </AnimatePresence>
           </button>
 
-          <Link to="contact" smooth duration={500} className={`btn btn-primary ${styles.ctaBtn}`}>
-            Contact Me
-          </Link>
+          <a
+            href="/assets/Shivani_Nidigonda_Resume.pdf"
+            download
+            target="_blank"
+            rel="noreferrer"
+            className={`btn btn-primary ${styles.ctaBtn}`}
+          >
+            <FiDownload /> Resume
+          </a>
 
           <button
             className={styles.menuBtn}
@@ -113,15 +126,16 @@ export default function Navbar({ theme, toggleTheme }) {
                 {label}
               </Link>
             ))}
-            <Link
-              to="contact"
-              smooth
-              duration={500}
+            <a
+              href="/assets/Shivani_Nidigonda_Resume.pdf"
+              download
+              target="_blank"
+              rel="noreferrer"
               className={`btn btn-primary ${styles.mobileCta}`}
               onClick={() => setMenuOpen(false)}
             >
-              Contact Me
-            </Link>
+              <FiDownload /> Download Resume
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

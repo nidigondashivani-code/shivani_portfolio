@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Typewriter from 'typewriter-effect';
-import { FiLinkedin, FiGithub, FiMail, FiArrowDown } from 'react-icons/fi';
+import { FiLinkedin, FiGithub, FiMail, FiArrowDown, FiDownload } from 'react-icons/fi';
 import { Link } from 'react-scroll';
 import styles from './Hero.module.css';
 
@@ -83,10 +83,10 @@ export default function Hero() {
               <Typewriter
                 options={{
                   strings: [
-                    'Java Full Stack Developer',
-                    'Spring Boot Engineer',
-                    'React.js Developer',
-                    'Problem Solver',
+                    'Full Stack Web Developer',
+                    'Django & AI Solutions Developer',
+                    'Java Spring Boot Engineer',
+                    'React.js Specialist',
                   ],
                   autoStart: true,
                   loop: true,
@@ -98,17 +98,19 @@ export default function Hero() {
           </motion.div>
 
           <motion.p className={styles.description} {...fadeUp(0.55)}>
-            Passionate about building robust backend systems and stunning frontend interfaces.
-            Specializing in <strong>Java</strong>, <strong>Spring Boot</strong>, and{' '}
-            <strong>Modern Web Technologies</strong>.
+            Passionate software developer specializing in <strong>Django & AI Integration</strong>,{' '}
+            <strong>Java Spring Boot Microservices</strong>, and interactive <strong>Bento Web Applications</strong>.
           </motion.p>
 
           <motion.div className={styles.heroBtns} {...fadeUp(0.7)}>
-            <Link to="contact" smooth duration={600} className={`btn btn-primary`}>
-              Hire Me
-            </Link>
-            <Link to="projects" smooth duration={600} className={`btn btn-outline`}>
+            <a href="/assets/Shivani_Nidigonda_Resume.pdf" download target="_blank" rel="noreferrer" className="btn btn-primary">
+              <FiDownload /> Resume
+            </a>
+            <Link to="projects" smooth duration={600} className="btn btn-outline">
               View Work
+            </Link>
+            <Link to="contact" smooth duration={600} className="btn btn-outline">
+              Contact
             </Link>
           </motion.div>
 
@@ -167,14 +169,14 @@ export default function Hero() {
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <span>☕</span> Java Expert
+            <span>🐍</span> Django & AI
           </motion.div>
           <motion.div
             className={`${styles.badge} ${styles.badge2}`}
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
           >
-            <span>⚛️</span> React Dev
+            <span>☕</span> Java & Spring Boot
           </motion.div>
         </motion.div>
       </div>
